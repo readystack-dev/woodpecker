@@ -1,28 +1,31 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "woodpecker",
-  "image": "readystack/woodpecker:v3.20.1-CE-ubuntu24.04-r2",
+  "image": "readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r1",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/woodpecker-ci/woodpecker",
-    "ref": "v3.20.1",
+    "ref": "v3.21.0",
     "builder_image": "golang:1.27.4-bookworm",
     "go_version_required": "1.27.0",
-    "source_date_epoch": 1794451837,
-    "source_date_epoch_provenance": "the time release v3.20.1-CE-ubuntu24.04-r2 was cut (2026-11-12T02:50:37Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f1bb0bd0db2, dated 2026-10-29T19:38:42Z (source.commit_epoch).",
-    "commit": "3f1bb0bd0db28e410ad797034d75780116122c91",
+    "source_date_epoch": 1796335293,
+    "source_date_epoch_provenance": "the time release v3.21.0-CE-ubuntu24.04-r1 was cut (2026-12-03T22:01:33Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ba33b167d0dc, dated 2026-11-25T12:52:39Z (source.commit_epoch).",
+    "commit": "ba33b167d0dcb1ec569a6fe652db99b4d6428f84",
     "source_date_epoch_basis": "release-cut",
-    "commit_epoch": 1793302722
+    "commit_epoch": 1795611159
   },
   "binaries_from_source": [
     {
       "name": "woodpecker-server",
       "main_pkg": "./cmd/server",
       "cgo_enabled": 1,
-      "build_tags": [],
+      "build_tags": [
+        "sqlite"
+      ],
       "ldflags": "-s -w -X go.woodpecker-ci.org/woodpecker/v3/version.Version=@VERSION_BARE@",
       "out_path": "/usr/bin/woodpecker-server",
-      "verify_subcmd": "--version"
+      "verify_subcmd": "--version",
+      "build_tags_why": "woodpecker v3.21.0 moved the SQLite store behind the build tag `sqlite` (server/store/datastore/init_cgo.go `//go:build cgo && sqlite`; init.go registers only mysql and postgres otherwise). Upstream's Makefile adds it whenever CGO_ENABLED=1 (\"enable sqlite by default if cgo is enabled\"). Without it the server refuses the default WOODPECKER_DATABASE_DRIVER sqlite3 with \"database driver 'sqlite3' not supported\" (chain 1452 scratch boot, 2026-12-04)."
     }
   ],
   "runtime_packages": [

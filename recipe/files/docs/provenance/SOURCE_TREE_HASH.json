@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "woodpecker",
   "repo": "https://github.com/woodpecker-ci/woodpecker",
-  "ref": "v3.20.1",
-  "commit": "3f1bb0bd0db28e410ad797034d75780116122c91",
-  "tree_listing_sha256": "d66ceaca9c7b409dcb5c895a1aa9e92a77c3345e3a99f9125c0cba89bd06e09c",
-  "file_count": 1736
+  "ref": "v3.21.0",
+  "commit": "ba33b167d0dcb1ec569a6fe652db99b4d6428f84",
+  "tree_listing_sha256": "1d7c514615ba0b5dbc80957533e2b04db9692c92c8082b225a50b48f0c489aad",
+  "file_count": 1750
 }

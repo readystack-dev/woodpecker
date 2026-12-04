@@ -3,19 +3,19 @@
 # + optional prebuilt webui + apt CVE-upgrade deb closure) for a hermetic offline build.
 FROM node:24-bookworm@sha256:64af3819f9275802414d7cdc38c27e9d82bd564dec4d4da87d008255d36c63b4 AS webui
 WORKDIR /w
-RUN git clone --depth 1 --branch v3.20.1 -q https://github.com/woodpecker-ci/woodpecker . && test "$(git rev-parse HEAD)" = 3f1bb0bd0db28e410ad797034d75780116122c91 && \
+RUN git clone --depth 1 --branch v3.21.0 -q https://github.com/woodpecker-ci/woodpecker . && test "$(git rev-parse HEAD)" = ba33b167d0dcb1ec569a6fe652db99b4d6428f84 && \
     corepack enable && \
     cd web && pnpm install --frozen-lockfile && pnpm build
 FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS govendor
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch v3.20.1 -q https://github.com/woodpecker-ci/woodpecker . && test "$(git rev-parse HEAD)" = 3f1bb0bd0db28e410ad797034d75780116122c91
+RUN git clone --depth 1 --branch v3.21.0 -q https://github.com/woodpecker-ci/woodpecker . && test "$(git rev-parse HEAD)" = ba33b167d0dcb1ec569a6fe652db99b4d6428f84
 COPY --from=webui /w/web/dist/ web/dist/
 ENV CGO_ENABLED=1 GOTOOLCHAIN=local GOWORK=off
 RUN floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}' "$1" 2>"$e") || { grep -q 'not a known dependency' "$e" && return 0; cat "$e" >&2; return 1; }; [ -n "$cur" ] || return 0; [ "$(printf '%s\n%s\n' "$cur" "$2" | sort -V | tail -1)" = "$cur" ] || go mod edit -require="$1@$2"; }; floor golang.org/x/crypto v0.58.0 && floor golang.org/x/net v0.62.0 && floor google.golang.org/grpc v1.83.2 && floor golang.org/x/image v0.45.0 && floor github.com/getkin/kin-openapi v0.144.0 && floor golang.org/x/mod v0.40.0 && floor github.com/klauspost/compress v1.18.7 && \
     go mod tidy -e && go mod vendor && rm -f go.work go.work.sum && rm -rf .git node_modules
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS chiselcut
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \

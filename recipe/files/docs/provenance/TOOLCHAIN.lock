@@ -19,7 +19,10 @@
   "binaries_from_component_images": [],
   "binaries_from_source": [
     {
-      "build_tags": [],
+      "build_tags": [
+        "sqlite"
+      ],
+      "build_tags_why": "woodpecker v3.21.0 moved the SQLite store behind the build tag `sqlite` (server/store/datastore/init_cgo.go `//go:build cgo && sqlite`; init.go registers only mysql and postgres otherwise). Upstream's Makefile adds it whenever CGO_ENABLED=1 (\"enable sqlite by default if cgo is enabled\"). Without it the server refuses the default WOODPECKER_DATABASE_DRIVER sqlite3 with \"database driver 'sqlite3' not supported\" (chain 1452 scratch boot, 2026-12-04).",
       "cgo_enabled": 1,
       "ldflags": "-s -w -X go.woodpecker-ci.org/woodpecker/v3/version.Version=@VERSION_BARE@",
       "main_pkg": "./cmd/server",
@@ -29,7 +32,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1065,
+  "chain_id": 1452,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -80,7 +83,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -100,14 +103,14 @@
   "slug": "woodpecker",
   "source": {
     "builder_image": "golang:1.27.4-bookworm",
-    "commit": "3f1bb0bd0db28e410ad797034d75780116122c91",
-    "commit_epoch": 1793302722,
+    "commit": "ba33b167d0dcb1ec569a6fe652db99b4d6428f84",
+    "commit_epoch": 1795611159,
     "go_version_required": "1.27.0",
-    "ref": "v3.20.1",
+    "ref": "v3.21.0",
     "repo": "https://github.com/woodpecker-ci/woodpecker",
-    "source_date_epoch": 1794451837,
+    "source_date_epoch": 1796335293,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.20.1-CE-ubuntu24.04-r2 was cut (2026-11-12T02:50:37Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f1bb0bd0db2, dated 2026-10-29T19:38:42Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v3.21.0-CE-ubuntu24.04-r1 was cut (2026-12-03T22:01:33Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ba33b167d0dc, dated 2026-11-25T12:52:39Z (source.commit_epoch)."
   },
-  "version": "v3.20.1"
+  "version": "v3.21.0"
 }

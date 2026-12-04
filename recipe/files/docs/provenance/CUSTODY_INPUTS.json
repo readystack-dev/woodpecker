@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "woodpecker",
   "repo": "https://github.com/woodpecker-ci/woodpecker",
-  "ref": "v3.20.1",
-  "commit": "3f1bb0bd0db28e410ad797034d75780116122c91",
+  "ref": "v3.21.0",
+  "commit": "ba33b167d0dcb1ec569a6fe652db99b4d6428f84",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,
