@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:00bc1c5cc0c4b8c5604d69a745e2b9fafbd47ef80379294aa56e2561042e58cb
-config_digest=sha256:f4c3d08b9e5f8343053c9b713d4c44b317131e4bcf85f5f4b3a5409c26403e72
-tag=readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r1
+image_manifest_digest=sha256:6dd346b223935e0c050df7ef8207c15de88e58f9600539b86322c91f192eb952
+config_digest=sha256:760339fb92fbc08d9ea4bd61c0a51464f7023126f86cb476e1179eb459b12d17
+tag=readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r2
 probe_port=8000
 probe_path=/healthz
 probe_timeout=180

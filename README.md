@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fwoodpecker-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/woodpecker) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/woodpecker)](https://hub.docker.com/r/readystack/woodpecker) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/woodpecker) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fwoodpecker-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/woodpecker) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/woodpecker)](https://hub.docker.com/r/readystack/woodpecker)
 
 # Woodpecker: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r1`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v3.21.0-CE-ubuntu24.04-r1](https://github.com/readystack-dev/woodpecker/releases/tag/v3.21.0-CE-ubuntu24.04-r1)
-- Image: [`docker.io/readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r1`](https://hub.docker.com/r/readystack/woodpecker/tags), manifest digest `sha256:00bc1c5cc0c4b8c5604d69a745e2b9fafbd47ef80379294aa56e2561042e58cb`
+- Release: [v3.21.0-CE-ubuntu24.04-r2](https://github.com/readystack-dev/woodpecker/releases/tag/v3.21.0-CE-ubuntu24.04-r2)
+- Image: [`docker.io/readystack/woodpecker:v3.21.0-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/woodpecker/tags), manifest digest `sha256:e3a6e129c45ff6c8dcb8c7b66744bac2c37db6db66ab220d1d764a0e3286c903`
 - Product page: https://readystack.dev/products/woodpecker
-- Source and build recipe: https://readystack.dev/products/woodpecker/recipe
-- Build trail: https://readystack.dev/products/woodpecker/trail/v3.21.0-CE-ubuntu24.04-r1
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=woodpecker
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A small team hosts its own Git server and wants tests on every pu
 
 From the upstream project's own description: https://github.com/woodpecker-ci/woodpecker, https://woodpecker-ci.org/docs/intro, https://woodpecker-ci.org/docs/usage/intro, https://woodpecker-ci.org/docs/usage/workflow-syntax.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 11 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`woodpecker`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/woodpecker.
-
 Woodpecker is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v3.21.0-CE-ubuntu24.04-r1 release](https://github.com/readystack-dev/woodpecker/releases/tag/v3.21.0-CE-ubuntu24.04-r1): `ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r1.tar.gz` (488.3 MB), SHA-256 `e4c0f8c5ac829296441f3fe620bbac5300f1c162be62c014c816cde346c480b0`.
+From the [v3.21.0-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/woodpecker/releases/tag/v3.21.0-CE-ubuntu24.04-r2): `ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r2.tar.gz` (488.5 MB), SHA-256 `cc1468a2ddc5fb0e005031f950b6855d741840859dcc568c49eb8946580e98cf`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r1.rebuild.json.sigstore ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r1.rebuild.json
+  --bundle ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r2.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r1.tar.gz
-cd v3.21.0-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r2.tar.gz
+cd v3.21.0-CE-ubuntu24.04-r2
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r1.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-woodpecker-v3.21.0-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

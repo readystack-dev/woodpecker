@@ -14,6 +14,11 @@
       "min_version": "10.42-4ubuntu2.2",
       "package": "libpcre2-8-0",
       "reason": "CVE-2026-103111, CVE-2026-86145, CVE-2026-89156, CVE-2026-89157 \u2026: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.14",
+      "package": "libc6",
+      "reason": "CVE-2026-100290, CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 \u2026: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.14"
     }
   ],
   "binaries_from_component_images": [],
@@ -32,7 +37,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1452,
+  "chain_id": 1797,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -41,8 +46,8 @@
     },
     {
       "module": "golang.org/x/net",
-      "to": "v0.62.0",
-      "why": "GO-2026-6860, GO-2026-6866: golang.org/x/net v0.60.0 -> 0.62.0 (was v0.60.0)"
+      "to": "v0.64.0",
+      "why": "GO-2026-7051, GO-2026-7052: golang.org/x/net v0.63.0 -> 0.64.0 (was v0.62.0)"
     },
     {
       "module": "google.golang.org/grpc",
@@ -73,17 +78,17 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
-      "ref": "golang:1.27.4-bookworm",
+      "digest": "sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+      "ref": "golang:1.27.5-bookworm",
       "role": "builder"
     },
     {
-      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
-      "ref": "golang:1.27.4-bookworm",
+      "digest": "sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+      "ref": "golang:1.27.5-bookworm",
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -102,15 +107,15 @@
   "schema": "kitforge.toolchain_lock.v1",
   "slug": "woodpecker",
   "source": {
-    "builder_image": "golang:1.27.4-bookworm",
+    "builder_image": "golang:1.27.5-bookworm",
     "commit": "ba33b167d0dcb1ec569a6fe652db99b4d6428f84",
     "commit_epoch": 1795611159,
     "go_version_required": "1.27.0",
     "ref": "v3.21.0",
     "repo": "https://github.com/woodpecker-ci/woodpecker",
-    "source_date_epoch": 1796335293,
+    "source_date_epoch": 1796779420,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.21.0-CE-ubuntu24.04-r1 was cut (2026-12-03T22:01:33Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ba33b167d0dc, dated 2026-11-25T12:52:39Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v3.21.0-CE-ubuntu24.04-r2 was cut (2026-12-09T01:23:40Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ba33b167d0dc, dated 2026-11-25T12:52:39Z (source.commit_epoch)."
   },
   "version": "v3.21.0"
 }
