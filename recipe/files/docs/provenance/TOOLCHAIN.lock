@@ -19,6 +19,16 @@
       "min_version": "2.39-0ubuntu8.14",
       "package": "libc6",
       "reason": "CVE-2026-100290, CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 \u2026: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.14"
+    },
+    {
+      "min_version": "3.45.1-1ubuntu2.15",
+      "package": "libsqlite3-0",
+      "reason": "USN-9927-1: libsqlite3-0 3.45.1-1ubuntu2.12 -> 3.45.1-1ubuntu2.15"
+    },
+    {
+      "min_version": "3.45.1-1ubuntu2.15",
+      "package": "sqlite3",
+      "reason": "USN-9927-1: sqlite3 3.45.1-1ubuntu2.12 -> 3.45.1-1ubuntu2.15"
     }
   ],
   "binaries_from_component_images": [],
@@ -37,7 +47,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1797,
+  "chain_id": 1816,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -113,9 +123,9 @@
     "go_version_required": "1.27.0",
     "ref": "v3.21.0",
     "repo": "https://github.com/woodpecker-ci/woodpecker",
-    "source_date_epoch": 1796779420,
+    "source_date_epoch": 1798596577,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.21.0-CE-ubuntu24.04-r2 was cut (2026-12-09T01:23:40Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ba33b167d0dc, dated 2026-11-25T12:52:39Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v3.21.0-CE-ubuntu24.04-r3 was cut (2026-12-30T02:09:37Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ba33b167d0dc, dated 2026-11-25T12:52:39Z (source.commit_epoch)."
   },
   "version": "v3.21.0"
 }
